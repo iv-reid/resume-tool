@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "iv-cvgen": {
+      "command": "python",
+      "args": ["-m", "mcp.server_stdio"],
+      "cwd": "C:\\code\\gen-cv-main",
+      "env": {
+        "PYTHONPATH": "C:\\code\\gen-cv-main"
+      }
+    }
+  }
+}

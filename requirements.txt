@@ -1,0 +1,41 @@
+# ivai CV Processing Tool - Python Dependencies
+
+# Core dependencies
+python-docx>=0.8.11
+PyPDF2>=3.0.1
+PyYAML>=6.0
+
+# Web interface
+flask>=2.3.0
+flask-cors>=4.0.0
+
+# Progress tracking
+tqdm>=4.65.0
+
+# Configuration validation
+jsonschema>=4.17.0
+
+# Markdown processing
+markdown>=3.4.0
+
+# Job search and capture
+playwright>=1.40.0
+feedparser>=6.0.0
+python-dateutil>=2.8.0
+aiohttp>=3.9.0
+html2text>=2020.1.16
+
+# Optional: Enhanced PDF processing
+# pdfplumber>=0.9.0
+# pymupdf>=1.23.0
+
+# Optional: Enhanced document processing
+# python-magic>=0.4.27
+# chardet>=5.1.0
+
+# Development dependencies (uncomment if needed)
+# pytest>=7.4.0
+# pytest-cov>=4.1.0
+# black>=23.7.0
+# flake8>=6.0.0
+# mypy>=1.5.0

@@ -1,0 +1,64 @@
+# ivai CV Processing Tool - Configuration File
+# This file contains all configuration options for the CV processing tool
+
+workspace:
+  input_dir: "workspace/input"
+  output_dir: "workspace/output"
+  temp_dir: "workspace/temp"
+  reports_dir: "workspace/reports"
+
+processing:
+  auto_cleanup: true
+  validate_outputs: true
+  generate_pdfs: true
+  max_concurrent: 1
+  timeout_seconds: 300
+
+scoring:
+  required_skills_weight: 0.60
+  preferred_skills_weight: 0.25
+  experience_weight: 0.10
+  leadership_weight: 0.05
+
+viewer:
+  host: "localhost"
+  port: 5000
+  debug: false
+  auto_reload: true
+
+logging:
+  level: "INFO"
+  log_dir: "logs"
+  max_file_size: "10MB"
+  backup_count: 5
+
+conversion:
+  pandoc_path: "pandoc"
+  nodejs_path: "node"
+  npm_path: "npm"
+
+llm:
+  default_provider: "cursor"
+  providers:
+    cursor:
+      command: "cursor"
+      args: ["{workspace}"]
+      context_file: "cursor_context.md"
+      fallback_commands: ["code"]
+    claude:
+      command: "claude"
+      args: ["{workspace}"]
+      context_file: "claude_context.md"
+      fallback_commands: ["claude-cli", "npx claude"]
+    gemini:
+      command: "gemini"
+      args: ["{workspace}"]
+      context_file: "gemini_context.md"
+      fallback_commands: ["gemini-cli", "google-gemini", "npx gemini"]
+    codex:
+      command: "codex"
+      args: ["{workspace}"]
+      context_file: "codex_context.md"
+      fallback_commands: ["openai", "openai-cli", "npx codex"]
+  timeout_seconds: 3600
+  check_interval: 10

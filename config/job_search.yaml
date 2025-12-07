@@ -1,0 +1,29 @@
+api_keys:
+  adzuna_app_id: ""
+  adzuna_api_key: ""
+
+defaults:
+  sources:
+    - remotive_api
+  limit: 50
+  output_dir: "workspace/job_searches"
+
+rss_feeds:
+  - name: "WeWorkRemotely"
+    url: "https://weworkremotely.com/categories/remote-programming-jobs.rss"
+    tags: ["remote", "programming"]
+  - name: "RemoteOK"
+    url: "https://remoteok.com/remote-jobs.rss"
+    tags: ["remote"]
+
+rate_limits:
+  remotive: 10  # requests per minute
+  adzuna: 60
+  rss: 5
+
+capture:
+  timeout: 30  # seconds
+  retry_count: 1
+  user_agent: "Mozilla/5.0 (compatible; JobSearchBot/1.0)"
+  linkedin_warning: true
+

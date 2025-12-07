@@ -1,0 +1,33 @@
+include README.md
+include LICENSE
+include requirements.txt
+include config.yaml
+include pyproject.toml
+
+# Include all config files
+recursive-include config *.md *.yaml *.json
+
+# Include all tool scripts and assets
+recursive-include tools *.py *.js *.json *.png *.jpg
+
+# Include web viewer templates and static files
+recursive-include cli/templates *.html *.css *.js
+recursive-include cli/static *.css *.js *.png *.jpg
+
+# Exclude unnecessary files
+global-exclude __pycache__
+global-exclude *.py[co]
+global-exclude .DS_Store
+global-exclude .gitkeep
+
+# Exclude workspace and logs (user data)
+recursive-exclude workspace *
+recursive-exclude logs *
+
+# Exclude development files
+exclude .gitignore
+exclude .dockerignore
+exclude Dockerfile
+exclude docker-compose.yml
+exclude test_*.py
+exclude pytest.ini

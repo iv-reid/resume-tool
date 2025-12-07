@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "iv-cvgen": {
+      "command": "iv-cvgen-mcp"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+---
+alwaysApply: true
+---
+
+## Preparation
+
+- Fully read all files under the `config` folder before executing the workflow:
+   - `instructions.md`
+   - `workflow.md`
+   - `formatting.md`
+   - `validation/checklist.md`
+   - `validation/scoring.md`
+   - `templates/template-cv.md`
+   - `templates/template-candidate-summary.md`
+   - `templates/template-position-summary.md`
+
+## Execution
+
+- Zero-hallucination policy: Do not add, infer, or embellish any information that is not present in the candidate’s original CV or explicitly provided source data.
+
+- Quantification prohibition: Do NOT invent metrics, scale indicators, business impact, time improvements, or team sizes. Only use quantified data present in the original CV; otherwise use qualitative phrasing.
+
+- Candidate context isolation: When processing multiple CVs, strictly isolate each candidate’s context; do not share, merge, infer, or transfer any skills, projects, or data between candidates. Each output must be derived solely from the corresponding candidate’s CV.
+
+## Validation
+
+- Before converting the resulting Markdown file to PDF, validate the output against `config/validation/checklist.md`. The AI must strictly follow the checklist, ensure all requirements are satisfied, resolve any discrepancies, and only then proceed to convert the validated Markdown to PDF.

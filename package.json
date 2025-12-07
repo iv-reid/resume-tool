@@ -1,0 +1,36 @@
+{
+  "name": "ivai-cv-processing-tool",
+  "version": "1.0.0",
+  "description": "ivai CV Processing Tool - Node.js dependencies for PDF generation",
+  "main": "tools/nodejs/package.json",
+  "scripts": {
+    "install-deps": "cd tools/nodejs && npm install",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "ivai",
+    "cv",
+    "resume",
+    "processing",
+    "pdf",
+    "markdown"
+  ],
+  "author": "ivai Systems",
+  "license": "MIT",
+  "dependencies": {
+    "puppeteer": "^21.0.0"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://git.ivai.com/dima_kalchevsky/ivai-cv.git"
+  },
+  "bugs": {
+    "url": "https://git.ivai.com/dima_kalchevsky/ivai-cv/issues"
+  },
+  "homepage": "https://git.ivai.com/dima_kalchevsky/ivai-cv#readme"
+}

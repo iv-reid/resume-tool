@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git mv:*)",
+      "Bash(pip install:*)",
+      "Bash(iv-cvgen:*)",
+      "Bash(python:*)",
+      "Bash(timeout 10 python:*)",
+      "Bash(tree:*)",
+      "Read(//c/Users/ivrei/AppData/Roaming/npm/node_modules/@anthropic-ai/claude-code/**)",
+      "Bash(claude mcp show:*)",
+      "Bash(claude mcp get:*)",
+      "Bash(claude mcp remove:*)",
+      "Bash(claude mcp add-json:*)",
+      "Bash(claude mcp list:*)",
+      "Read(//c/Users/ivrei/**)",
+      "Bash(claude mcp add:*)",
+      "Bash(dir:*)",
+      "Bash(where:*)",
+      "Bash(pip uninstall:*)",
+      "Bash(iv-cvgen-mcp:*)",
+      "Bash(echo:*)",
+      "Read(//c/**)",
+      "Bash(pip show:*)",
+      "Bash(timeout 5 iv-cvgen-mcp:*)",
+      "Bash(taskkill:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(timeout 3 iv-cvgen viewer:*)",
+      "Bash(git push)",
+      "Bash(cat:*)",
+      "Bash(nul)",
+      "WebSearch"
+    ],
+    "deny": [],
+    "ask": []
+  },
+  "enabledMcpjsonServers": [
+    "iv-cvgen"
+  ]
+}

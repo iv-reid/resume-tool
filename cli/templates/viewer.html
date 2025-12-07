@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ivai Resume Workspace Viewer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='viewer.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="viewer-header">
+            <div class="header-text">
+                <h1>ivai Resume Workspace Viewer</h1>
+                <p>Inspect generated CVs, reports, backlog tasks, and instruction flows.</p>
+            </div>
+            <nav class="tab-buttons">
+                <button class="tab-button active" data-tab="cvs">CVs</button>
+                <button class="tab-button" data-tab="reports">Reports</button>
+                <button class="tab-button" data-tab="tasks">Backlog</button>
+            </nav>
+        </header>
+
+        <section id="panel-cvs" class="panel active">
+            <div class="panel-controls">
+                <select id="cv-selector">
+                    <option value="">Select a CV...</option>
+                </select>
+                <button id="cv-refresh">Refresh</button>
+                <button id="cv-export" disabled>Export PDF</button>
+                <button id="styling-btn">Styling</button>
+            </div>
+            <div class="panel-body">
+                <article id="cv-preview" class="markdown-preview"></article>
+            </div>
+        </section>
+
+        <section id="panel-reports" class="panel">
+            <div class="panel-controls">
+                <select id="report-selector">
+                    <option value="">Select a report...</option>
+                </select>
+                <button id="report-refresh">Refresh</button>
+            </div>
+            <div class="panel-body">
+                <article id="report-preview" class="markdown-preview"></article>
+            </div>
+        </section>
+
+        <section id="panel-tasks" class="panel">
+            <div class="panel-controls">
+                <button id="task-refresh">Refresh Tasks</button>
+            </div>
+            <div class="task-layout">
+                <aside class="task-list" id="task-list">
+                    <div class="placeholder">No tasks available yet.</div>
+                </aside>
+                <section class="task-detail-view">
+                    <div id="task-detail" class="task-detail-card">
+                        <div class="placeholder">Select a task to view details.</div>
+                    </div>
+                    <div class="task-supplement">
+                        <div class="split-section">
+                            <header class="split-header">
+                                <h3>Instructions</h3>
+                                <button id="instruction-refresh" class="ghost-button" disabled>Reload</button>
+                            </header>
+                            <article id="instruction-preview" class="markdown-preview"></article>
+                        </div>
+                        <div class="split-section">
+                            <header class="split-header">
+                                <h3>Job Description</h3>
+                            </header>
+                            <article id="job-description" class="job-description"></article>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </div>
+
+    <div class="styling-controls" id="styling-controls" style="display: none;">
+        <h3>Styling Controls</h3>
+        <div class="control-group">
+            <label for="font-family">Font Family:</label>
+            <select id="font-family">
+                <option value="Trebuchet MS, Arial, sans-serif">Trebuchet MS</option>
+                <option value="Arial, sans-serif">Arial</option>
+                <option value="Times New Roman, serif">Times New Roman</option>
+                <option value="Calibri, sans-serif">Calibri</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label for="font-size">Font Size:</label>
+            <input type="range" id="font-size" min="8" max="14" value="10" step="0.5">
+            <span id="font-size-value">10pt</span>
+        </div>
+        <div class="control-group">
+            <label for="line-height">Line Height:</label>
+            <input type="range" id="line-height" min="1.2" max="2.0" value="1.6" step="0.1">
+            <span id="line-height-value">1.6</span>
+        </div>
+        <div class="control-group">
+            <label for="margin">Margin:</label>
+            <input type="range" id="margin" min="0.5" max="1.5" value="0.75" step="0.05">
+            <span id="margin-value">0.75in</span>
+        </div>
+        <div class="control-group">
+            <label>
+                <input type="checkbox" id="page-breaks" checked>
+                Page Breaks
+            </label>
+        </div>
+        <div class="control-group">
+            <button id="apply-styling">Apply Styling</button>
+            <button id="reset-styling">Reset</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='viewer.js') }}"></script>
+</body>
+</html>

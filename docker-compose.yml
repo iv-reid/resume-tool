@@ -1,0 +1,48 @@
+# ivai CV Processing Tool - Docker Compose Configuration
+version: '3.8'
+
+services:
+  cv-processor:
+    build: .
+    container_name: ivai-cv-processor
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./workspace:/app/workspace
+      - ./logs:/app/logs
+      - ./config.yaml:/app/config.yaml
+    environment:
+      - FLASK_ENV=production
+      - PYTHONPATH=/app
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Optional: Add a database service for storing processing history
+  # postgres:
+  #   image: postgres:15-alpine
+  #   container_name: ivai-cv-db
+  #   environment:
+  #     POSTGRES_DB: cv_processing
+  #     POSTGRES_USER: cvprocessor
+  #     POSTGRES_PASSWORD: cvprocessor_password
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"
+  #   restart: unless-stopped
+
+  # Optional: Add Redis for caching
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: ivai-cv-redis
+  #   ports:
+  #     - "6379:6379"
+  #   restart: unless-stopped
+
+volumes:
+  postgres_data:
